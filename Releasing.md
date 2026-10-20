@@ -6,6 +6,8 @@ Every push to a same-repository PR targeting `main` checks its `package.json` ag
 
 If another PR merges first, update your branch from `main` before merging. The version workflow then compares against the newer base and bumps the patch again. Protect `main` by requiring PR branches to be up to date before merging.
 
+The workflow writes only to PR branches and dispatches CI for the updated commit; it does not need a bypass for `main`. In **Settings → Actions → General**, allow the `GITHUB_TOKEN` to have read/write permissions so it can update PR branches and start CI.
+
 ## Request a release
 
 As the repository owner, add a top-level comment on the PR conversation:
