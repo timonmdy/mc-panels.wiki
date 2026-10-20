@@ -8,5 +8,6 @@
 **Contributors**
 - [Coding guidelines](Coding-Guidelines)
 - [Adding panels](Adding-Panels)
+- [Releasing](Releasing)
 
 [Source repository](https://github.com/timonmdy/mc-panels)

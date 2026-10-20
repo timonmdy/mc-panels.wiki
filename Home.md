@@ -11,5 +11,6 @@ Quick help for running, securing, and extending MC Panels.
 
 - [Coding guidelines](Coding-Guidelines) — project structure and implementation conventions.
 - [Adding panels](Adding-Panels) — where panel code belongs and how to register it.
+- [Releasing](Releasing) — create a versioned draft release from an issue comment.
 
 See the [GitHub repository](https://github.com/timonmdy/mc-panels) for source code and releases.
