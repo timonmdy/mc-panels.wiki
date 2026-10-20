@@ -1,15 +1,29 @@
 # Releasing
 
-Repository owners can create a draft release by commenting on an issue:
+## Automatic PR version
+
+Every push to a same-repository PR targeting `main` checks its `package.json` against the PR base. The workflow sets the PR version to at least one patch above the base and synchronizes `package-lock.json`, `conf.yml`, and the bug-report template. It commits that update to the PR branch. This does **not** create a release.
+
+If another PR merges first, update your branch from `main` before merging. The version workflow then compares against the newer base and bumps the patch again. Protect `main` by requiring PR branches to be up to date before merging.
+
+## Request a release
+
+As the repository owner, add a top-level comment on the PR conversation:
 
 ```text
 /create-release
 ```
 
-This increments the patch version from `main` (`0.1.1` → `0.1.2`). To set a version explicitly, use `/create-release 1.2.0`. The version must be greater than the current version.
+Optionally choose a higher version:
 
-The release is titled `DPRO vX.Y.Z` and tagged `vX.Y.Z`. The workflow synchronizes `package.json`, `package-lock.json`, and `conf.yml`, runs the typecheck and package build, commits the version bump to `main`, then creates a draft GitHub release with `mcpanels.blueprint` attached.
+```text
+/create-release 1.2.0
+```
 
-Because the workflow pushes directly to `main`, branch protection must allow GitHub Actions to bypass the rule for release commits. Keep pull requests and CI required for normal changes.
+The command synchronizes the version files on the PR branch and marks the PR for release. It does not push directly to `main` or create a release before merge. Use a same-repository PR targeting `main`; fork PRs cannot be updated by the bot.
 
-See the repository [README](https://github.com/timonmdy/mc-panels) and [workflow](https://github.com/timonmdy/mc-panels/blob/main/.github/workflows/create-release.yml).
+## After merge
+
+Merging a marked PR triggers the release workflow. After build and version checks pass, it creates a **draft** titled `DPRO vX.Y.Z`, tagged `vX.Y.Z`, with `mcpanels.blueprint` attached. Review and publish the draft under GitHub **Releases**. PRs without the `release` label do not create releases.
+
+See the repository [CI workflow](https://github.com/timonmdy/mc-panels/blob/main/.github/workflows/ci.yml), [version workflow](https://github.com/timonmdy/mc-panels/blob/main/.github/workflows/version-pr.yml), and [release workflows](https://github.com/timonmdy/mc-panels/tree/main/.github/workflows).
